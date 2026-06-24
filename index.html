@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date With Me ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #daafb6, #e973a4);
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 450px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+       
+        #yesBtn {
+            background: linear-gradient(135deg, #f43154, #baafb1);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.6);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        
+        #noBtn {
+            background: white;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        #noBtn:hover {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.5);
+        }
+
+        
+        button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.5),
+                    transparent);
+            transition: 0.6s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        .form-section {
+            display: none;
+            margin-top: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        #submitBtn {
+            width: 100%;
+            margin-top: 15px;
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .success {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .success h2 {
+            color: #ff4d6d;
+        }
+
+        #countdown {
+            margin-top: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div id="questionSection">
+            <h1>❤️ Do You Want To Date With Me? ❤️</h1>
+
+            <div class="buttons">
+                <button id="yesBtn">❤️ Yes, I Want To Date</button>
+                <button id="noBtn">🙈 No</button>
+            </div>
+        </div>
+
+        <div class="form-section" id="dateForm">
+
+            <h2>Plan Our Date 💕</h2>
+
+            <select id="city">
+                <option value="">Select City</option>
+                <option>Kolkata</option>
+                <option>Delhi</option>
+                <option>Mumbai</option>
+                <option>Bangalore</option>
+                <option>Chennai</option>
+                <option>Goa</option>
+                <option>Kerala</option>
+            </select>
+
+            <select id="meal">
+                <option value="">Select Time</option>
+                <option>Breakfast ☕</option>
+                <option>Lunch 🍕</option>
+                <option>Dinner 🍷</option>
+            </select>
+
+            <input type="date" id="date">
+
+            <input type="time" id="time">
+
+            <button id="submitBtn">Confirm Date ❤️</button>
+
+        </div>
+
+        <div class="success" id="success">
+
+            <h2>Yay! Our Date Is Confirmed ❤️</h2>
+
+            <p id="details"></p>
+
+            <div id="countdown"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        
+        const noBtn = document.getElementById("noBtn");
+
+        
+        noBtn.style.position = "fixed";
+
+        noBtn.addEventListener("mouseenter", () => {
+
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+        });
+
+        
+        document.getElementById("yesBtn").addEventListener("click", () => {
+
+            document.getElementById("questionSection").style.display = "none";
+            document.getElementById("dateForm").style.display = "block";
+
+        });
+
+        
+        document.getElementById("submitBtn").addEventListener("click", () => {
+
+            const city = document.getElementById("city").value;
+            const meal = document.getElementById("meal").value;
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+
+            if (!city || !meal || !date || !time) {
+                alert("Please fill all details ❤️");
+                return;
+            }
+
+            document.getElementById("dateForm").style.display = "none";
+            document.getElementById("success").style.display = "block";
+
+            document.getElementById("details").innerHTML =
+                `
+        📍 City: ${city}<br>
+        🍽️ Date Type: ${meal}<br>
+        📅 Date: ${date}<br>
+        ⏰ Time: ${time}
+        `;
+
+            startCountdown(date, time);
+        });
+
+        function startCountdown(date, time) {
+
+            const targetDate = new Date(`${date}T${time}`);
+
+            setInterval(() => {
+
+                const now = new Date();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+
+                    document.getElementById("countdown").innerHTML =
+                        "❤️ It's Date Time! ❤️";
+
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById("countdown").innerHTML =
+                    `
+        ⏳ ${days}d ${hours}h ${minutes}m ${seconds}s
+        `;
+            }, 1000);
+        }
+
+    </script>
+
+</body>
+
+</html>
