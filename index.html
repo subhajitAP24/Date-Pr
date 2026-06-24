@@ -50,7 +50,7 @@
             letter-spacing: 0.5px;
         }
 
-       
+
         #yesBtn {
             background: linear-gradient(135deg, #f43154, #baafb1);
             color: white;
@@ -66,7 +66,7 @@
             transform: scale(0.95);
         }
 
-        
+
         #noBtn {
             background: white;
             color: #ff4d6d;
@@ -80,7 +80,7 @@
             box-shadow: 0 12px 30px rgba(255, 77, 109, 0.5);
         }
 
-        
+
         button::before {
             content: "";
             position: absolute;
@@ -195,25 +195,40 @@
 
     <script>
 
-        
+
         const noBtn = document.getElementById("noBtn");
 
-        
-        noBtn.style.position = "fixed";
+        function moveButton() {
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
 
-        noBtn.addEventListener("mouseenter", () => {
+            const maxX = window.innerWidth - buttonWidth;
+            const maxY = window.innerHeight - buttonHeight;
 
-            const maxX = window.innerWidth - noBtn.offsetWidth;
-            const maxY = window.innerHeight - noBtn.offsetHeight;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
 
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY);
-
+            noBtn.style.position = "fixed";
             noBtn.style.left = randomX + "px";
             noBtn.style.top = randomY + "px";
+        }
+
+        // Desktop
+        noBtn.addEventListener("mouseenter", moveButton);
+
+        // Mobile
+        noBtn.addEventListener("touchstart", function (e) {
+            e.preventDefault();
+            moveButton();
         });
 
-        
+        // Extra safety
+        noBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            moveButton();
+        });
+
+
         document.getElementById("yesBtn").addEventListener("click", () => {
 
             document.getElementById("questionSection").style.display = "none";
@@ -221,7 +236,7 @@
 
         });
 
-        
+
         document.getElementById("submitBtn").addEventListener("click", () => {
 
             const city = document.getElementById("city").value;
